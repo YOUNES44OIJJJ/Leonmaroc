@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leon Maroc - Solutions Professionnelles Silicone & Quincaillerie </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF6B35;
+            --dark-orange: #E55A2B;
+            --primary-blue: #1E3A8A;
+            --dark-blue: #1A2332;
+            --light-blue: #3B82F6;
+            --neutral-dark: #0F172A;
+            --neutral-gray: #334155;
+            --text-light: #94A3B8;
+            --white: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-header {
+            background: var(--gradient-primary);
+            color: var(--neutral-dark);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--neutral-dark) 0%, var(--primary-blue) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(180deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: var(--text-light);
+            margin-bottom: 3.5rem;
+            font-weight: 300;
+        }
+
+        .cta-hero {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: var(--neutral-dark);
+            padding: 1.5rem 4rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 60px;
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cta-hero:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 35px 70px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Sections */
+        .section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-dark {
+            background: var(--neutral-dark);
+        }
+
+        .section-blue {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--white), var(--text-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        /* Products Showcase */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            margin: 0 auto 2rem;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .product-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .product-card p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-info {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--primary-orange);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-info:hover {
+            background: var(--primary-orange);
+            color: var(--neutral-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--neutral-dark);
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .contact-item {
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--neutral-dark);
+        }
+
+        .contact-whatsapp {
+            background: #25D366;
+            color: white !important;
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.3);
+        }
+
+        .contact-whatsapp:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 80px 5%;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">LEON MAROC</div>
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#products">Produits</a></li>
+                <li><a href="porte.html">Porte</a></li>
+                <li><a href="./electroportatif.html">electroportatif</a></li>
+                <li><a href="mousse.html">mousse</a></li>
+                <li><a href="#why">Pourquoi nous</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="https://wa.me/212663787223" class="cta-header" target="_blank">
+                <i class="fab fa-whatsapp"></i> Contact
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content fade-in">
+            <h1>Solutions Professionnelles<br><strong>Silicone & Construction</strong></h1>
+            <p class="hero-subtitle">Qualité industrielle • Fiabilité éprouvée • Leader au Maroc</p>
+            <a href="https://wa.me/212663787223?text=Bonjour%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20Leon%20Maroc" class="cta-hero" target="_blank">
+                Nous Contacter
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-dark fade-in">
+        <h2 class="section-title">Votre Partenaire Silicone Professionnel</h2>
+        <div class="about-content">
+            <p>Leon Maroc est spécialisé dans les solutions silicone et matériaux de construction de haute qualité pour les professionnels. Depuis notre création, nous nous engageons à fournir des produits industriels durables et fiables.</p>
+            <p>Notre expertise reconnue au Maroc nous positionne comme le partenaire de confiance des entreprises exigeantes, avec une qualité constante et un service réactif.</p>
+            
+
+        <!-- 🔍 SEARCH BAR HERE -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+        </div>
+
+        <a href="https://wa.me/212663787223" class="cta-hero">Nous Contacter</a>
+
+    </div>
+</section>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">+10</span>
+                    <p>Années d'expertise</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <p>Qualité marocaine</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24h</span>
+                    <p>Réponse garantie</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <p>Durabilité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Showcase -->
+    <section id="products" class="section section-blue fade-in">
+        <h2 class="section-title">Gamme Silicone Professionnelle</h2>
+        <div class="products-grid">
+
+    <div class="product-card">
+        <div class="product-image" style="background: url('images/l280.jpg') center/cover;"></div>
+        <h3>Silicone L280</h3>
+        <p>Silicone professionnel pour joints et étanchéité. Bonne adhérence et longue durée.</p>
+    </div>
+
+    <div class="product-card">
+    <div class="product-image" style="background: url('images/l100.jpg') center/cover;"></div>
+    <h3>Silicone L100</h3>
+    <p>Silicone d’entrée de gamme pour petits travaux d’étanchéité intérieure. Facile à appliquer et rapide séchage.</p>
+</div>
+
+<div class="product-card">
+    <div class="product-image" style="background: url('images/l250.jpg') center/cover;"></div>
+    <h3>Colle L250</h3>
+    <p>Formule renforcée pour travaux semi-professionnels. Excellente flexibilité et durabilité moyenne-long terme.</p>
+</div>
+
+<div class="product-card">
+    <div class="product-image" style="background: url('images/l450.jpg') center/cover;"></div>
+    <h3>Silicone L450</h3>
+    <p>Haute performance pour joints extérieurs. Résiste aux UV, pluie et conditions climatiques extrêmes.</p>
+</div>
+
+<div class="product-card">
+    <div class="product-image" style="background: url('images/l500.jpg') center/cover;"></div>
+    <h3>Silicone L500</h3>
+    <p>Qualité industrielle avancée. Idéal pour chantiers professionnels et applications techniques exigeantes.</p>
+</div>
+
+<div class="product-card">
+    <div class="product-image" style="background: url('images/l200.jpg') center/cover;"></div>
+    <h3>Silicone L200</h3>
+    <p>Silicone économique pour usages légers. Idéal pour travaux de finition simples et joints basiques.</p>
+    <a class="btn-info">Voir détails</a>
+</div>
+
+    <div class="product-card">
+        <div class="product-image" style="background: url('images/l300.jpg') center/cover;"></div>
+        <h3>Silicone L300</h3>
+        <p>Utilisation universelle pour construction et finition intérieure.</p>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" style="background: url('images/l400.jpg') center/cover;"></div>
+        <h3>Silicone L400</h3>
+        <p>Résistant à l’humidité et aux conditions difficiles.</p>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image" style="background: url('images/l560.jpg') center/cover;"></div>
+        <h3>Silicone L560</h3>
+        <p>Haute performance pour usage professionnel intensif.</p>
+    </div>
+
+</div>
+
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);"></div>
+                <h3>Silicone Blanc</h3>
+                <p>Formulation spéciale pour applications sanitaires et alimentaires. Adhérence exceptionnelle sur céramique, verre et métaux.</p>
+                <a href="https://wa.me/212663787223?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20Silicone%20Blanc" class="btn-info" target="_blank">
+                    Demander Info
+                </a>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3));"></div>
+                <h3>Silicone Transparent</h3>
+                <p>Scellage multi-surfaces invisible. Idéal pour vitrages, menuiseries et finitions esthétiques exigeantes.</p>
+                <a href="https://wa.me/212663787223?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20Silicone%20Transparent" class="btn-info" target="_blank">
+                    Demander Info
+                </a>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(135deg, #1a1a1a, #2d2d2d);"></div>
+                <h3>Silicone Noir</h3>
+                <p>Haute performance pour applications techniques et industrielles. Résistance optimale aux intempéries.</p>
+                <a href="https://wa.me/212663787223?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20Silicone%20Noir" class="btn-info" target="_blank">
+                    Demander Info
+                </a>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(135deg, #FF6B35, #E55A2B);"></div>
+                <h3>Silicone Haute Température</h3>
+                <p>Résistance extrême jusqu'à 350°C. Parfait pour moteurs, cheminées et applications thermiques.</p>
+                <a href="https://wa.me/2126637787223?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20Silicone%20Haute%20Temp%C3%A9rature" class="btn-info" target="_blank">
+                    Demander Info
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why" class="section section-dark fade-in">
+        <h2 class="section-title">Pourquoi Leon Maroc ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>Matériaux Haute Qualité</h4>
+                    <p>Formulations premium testées en conditions industrielles réelles pour garantir des performances optimales.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>Durabilité Industrielle</h4>
+                    <p>Produits conçus pour résister aux contraintes les plus sévères : UV, chaleur, froid, vibrations.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>Réponse Rapide</h4>
+                    <p>Service client réactif avec réponse sous 24h et accompagnement technique personnalisé.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>Marocain & Proche</h4>
+                    <p>Entreprise 100% marocaine basée à Casablanca. Livraison rapide et support local.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-blue fade-in">
+        <div class="contact-content">
+            <h2 class="section-title">Contactez Nos Experts</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>+212 6 00 00 00 00</h3>
+                    <p>Service client professionnel<br>Disponible 24/7</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Casablanca, Maroc</h3>
+                    <p>Siège social & entrepôt<br>Livraison nationale rapide</p>
+                </div>
+            </div>
+            <a href="https://wa.me/212663787223?text=Bonjour%2C%20je%20viens%20du%20site%20Leon%20Maroc%20et%20je%20souhaite%20discuter%20d'un%20projet" class="contact-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Discuter avec un expert
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 23, 42, 0.98)';
+                header.style.padding = '0.7rem 0';
+            } else {
+                header.style.background = 'rgba(15, 23, 42, 0.95)';
+                header.style.padding = '1rem 0';
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const speed = scrolled * -0.5;
+            if (hero) {
+                hero.style.transform = `translateY(${speed}px)`;
+            }
+        });
+    </script>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+
+    if (value.includes("mousse")) {
+        window.location.href = "mousse.html";
+    }
+
+    if (value.includes("silicone")) {
+        window.location.href = "index.html#products";
+    }
+});
+</script>
+
+</body>
+</html>
